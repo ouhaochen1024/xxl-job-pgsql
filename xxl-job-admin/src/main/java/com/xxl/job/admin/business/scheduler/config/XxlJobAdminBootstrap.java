@@ -182,6 +182,10 @@ public class XxlJobAdminBootstrap implements InitializingBean, DisposableBean {
     @Value("${xxl.job.i18n}")
     private String i18n;
 
+    /** 全局执行器通信 token：3.4 及更早的执行器只带它，不带 appname（见 OpenApiController 的兼容分支）。 */
+    @Value("${xxl.job.accessToken:}")
+    private String accessToken;
+
     @Value("${xxl.job.timeout}")
     private int timeout;
 
@@ -236,6 +240,10 @@ public class XxlJobAdminBootstrap implements InitializingBean, DisposableBean {
 
     public int getTimeout() {
         return timeout;
+    }
+
+    public String getAccessToken() {
+        return accessToken;
     }
 
     public String getEmailFrom() {
