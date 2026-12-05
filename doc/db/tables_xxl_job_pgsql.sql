@@ -3,10 +3,11 @@ CREATE DATABASE xxl_job;
 CREATE TABLE xxl_job_group
 (
     id           SERIAL PRIMARY KEY,
-    app_name     VARCHAR(64) NOT NULL,
-    title        VARCHAR(12) NOT NULL,
-    address_type SMALLINT    NOT NULL DEFAULT 0,
+    app_name     VARCHAR(64)  NOT NULL,
+    name         VARCHAR(64)  NOT NULL,
+    address_type SMALLINT     NOT NULL DEFAULT 0,
     address_list TEXT,
+    access_token VARCHAR(255),
     update_time  TIMESTAMP
 );
 
@@ -31,7 +32,7 @@ CREATE TABLE xxl_job_info
 (
     id                        SERIAL PRIMARY KEY,
     job_group                 INTEGER      NOT NULL,
-    job_desc                  VARCHAR(255) NOT NULL,
+    name                      VARCHAR(255) NOT NULL,
     add_time                  TIMESTAMP,
     update_time               TIMESTAMP,
     author                    VARCHAR(64),
