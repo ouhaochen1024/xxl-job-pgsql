@@ -56,23 +56,12 @@ public class OpenApiController {
         }
 
         // valid: appname + accessToken
-        if (StringTool.isBlank(accessToken)) {
+        if (StringTool.isBlank(accessToken) || StringTool.isBlank(appname)) {
             return Response.ofFail("invalid request, accessToken or appname is empty.");
         }
-        if (StringTool.isBlank(appname)) {
-            // 兼容 3.4 及更早的执行器（xxl-job-core < 3.5）：它们不发 XXL-JOB-APPNAME 头，
-            // 只用全局 accessToken 鉴权。3.5.0 改成"按执行器分组的 accessToken"后，
-            // 这类老执行器会被一刀切挡住（registry / callback 全部失败）。
-            // 这里保留一条兼容路径：没带 appname 时，只要 token 等于全局配置的 accessToken 就放行。
-            // 升级执行器依赖后可删掉这段。
-            if (!accessToken.equals(XxlJobAdminBootstrap.getInstance().getAccessToken())) {
-                return Response.ofFail("invalid request, accessToken or appname is empty.");
-            }
-        } else {
-            XxlJobGroup xxlJobGroup = XxlJobAdminBootstrap.getInstance().getJobRegistryHelper().loadByAppName(appname);
-            if (!(xxlJobGroup!=null && accessToken.equals(xxlJobGroup.getAccessToken()))) {
-                return Response.ofFail("invalid request, accessToken or appname invalid.");
-            }
+        XxlJobGroup xxlJobGroup = XxlJobAdminBootstrap.getInstance().getJobRegistryHelper().loadByAppName(appname);
+        if (!(xxlJobGroup!=null && accessToken.equals(xxlJobGroup.getAccessToken()))) {
+            return Response.ofFail("invalid request, accessToken or appname invalid.");
         }
 
         // dispatch request
